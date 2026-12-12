@@ -78,7 +78,7 @@ a:hover {
 
 /* =========================================
 Knappar och textlänkar
-========================================= */
+======================================== */
 
 /*Gemensam styling för knappar*/
 .button {
@@ -108,9 +108,7 @@ Knappar och textlänkar
     color: var(--color-pink);
 }
 
-
-
-/* =========================================
+/* ======================================
 Header och navigering
 ========================================= */
 
@@ -159,13 +157,12 @@ Header och navigering
 }
 
 /*Active sido-markering*/
-.site-nav a.active {
+.site-nav .current-menu-item>a,
+.site-nav .current_page_item>a {
     color: var(--color-cyan);
 }
 
-
-
-/* =========================================
+/* ======================================
 Footer
 ========================================= */
 
@@ -214,8 +211,7 @@ Footer
 }
 
 
-
-/* =========================================
+/* ======================================
 Huvudinnehållets grundlayout
 ========================================= */
 
@@ -243,8 +239,7 @@ Huvudinnehållets grundlayout
 }
 
 
-
-/* =========================================
+/* ======================================
 Startsida
 ========================================= */
 /*Hero-sektionen på startsidan*/
@@ -293,8 +288,7 @@ Startsida
 }
 
 
-
-/* =========================================
+/* =====================================
 Produktkort
 ========================================= */
 
@@ -353,7 +347,7 @@ Produktkort
 }
 
 
-/* =========================================
+/* ======================================
 Nyheter
 ========================================= */
 
@@ -376,12 +370,14 @@ Nyheter
     margin-bottom: 2rem;
 }
 
-/*Utseende för varje nyhetskort*/
+/*Enskild nyhet*/
 .news-card {
     background-color: var(--color-surface);
     border: 1px solid #49345F;
     border-radius: 10px;
-    padding: 1.5rem;
+    padding: 2rem;
+    box-sizing: border-box;
+    min-width: 0;
 }
 
 /*Bilder*/
@@ -400,9 +396,19 @@ Nyheter
 }
 
 /*Rubriker*/
+.news-card h2 {
+    color: var(--color-purple);
+    margin: 0.5rem 0 1rem;
+}
+
 .news-card h3 {
     color: var(--color-text);
     margin-bottom: 0.5rem;
+}
+
+/*Brödtexr*/
+.news-card p {
+    margin-bottom: 1rem;
 }
 
 /*Länkar i nyhetskorten*/
@@ -416,7 +422,22 @@ Nyheter
     color: var(--color-pink);
 }
 
+/*Bild i nyhet*/
+.news-card img {
+    width: 100%;
+    height: auto;
+    max-height: 250px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 1.5rem;
+}
 
+
+/*Datum för nyhet*/
+.news-card .news-date {
+    color: var(--color-cyan);
+    font-size: 0.9rem;
+}
 
 /*ENSKILT NYHETSINLÄGG*/
 
@@ -476,10 +497,7 @@ Nyheter
     text-align: left;
 }
 
-
-
-
-/* ================================
+/* ============================
    Undersidor
 =============================== */
 
@@ -489,7 +507,6 @@ Nyheter
     max-width: 800px;
     margin: 0 auto 3rem;
 }
-
 
 .page-intro h1 {
     color: var(--color-purple);
@@ -512,59 +529,9 @@ Nyheter
     text-align: left;
 }
 
-
-/* =================================
-  Nyhetssida
-====================================== */
-
-/*Container för nyheter*/
-.news-list {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-}
-
-/*Enskild nyhet*/
-.news-card {
-    background-color: var(--color-surface);
-    border: 1px solid #49345F;
-    border-radius: 10px;
-    padding: 2rem;
-    box-sizing: border-box;
-    min-width: 0;
-}
-
-/*Bild i nyhet*/
-.news-card img {
-    width: 100%;
-    height: auto;
-    max-height: 250px;
-    object-fit: cover;
-    border-radius: 6px;
-    margin-bottom: 1.5rem;
-}
-
-/*Datum för nyhet*/
-.news-card .news-date {
-    color: var(--color-cyan);
-    font-size: 0.9rem;
-}
-
-/*Rubrik*/
-.news-card h2 {
-    color: var(--color-purple);
-    margin: 0.5rem 0 1rem;
-}
-
-.news-card p {
-    margin-bottom: 1rem;
-}
-
-
-
 /* ===================================
    Om oss - Sida
-========================================= */
+======================================*/
 
 
 /*Sektion om företaget*/
@@ -757,9 +724,9 @@ Nyheter
 }
 
 
-/* ===============================
+/* ==================================
 Kontaktformulär - Forminator Plugin
-=================================== */
+===================================== */
 
 /*Formulärets bredd*/
 .forminator-ui {
@@ -817,7 +784,7 @@ Kontaktformulär - Forminator Plugin
 }
 
 
-/* =========================================
+/* =====================================
 Responsiv design
 ========================================= */
 
@@ -867,7 +834,7 @@ Responsiv design
 @media (max-width: 768px) {
 
     /*HEADER OCH NAV*/
-    /*Staplar logotyp och navigering (GÖR GÄRNA HAMBURGER SEN*/
+    /*Staplar logotyp och navigering*/
     .site-header {
         flex-direction: column;
         gap: 1.5rem;
@@ -919,20 +886,13 @@ Responsiv design
         grid-template-columns: 1fr;
     }
 
-    /*Bredd*/
-    .wpforms-container {
-        max-width: 100%;
-    }
 
     /*FOOTER*/
     .site-footer {
         flex-direction: column;
         align-items: center;
     }
-
-
 }
-
 
 
 /*Anpassningar för mindre mobilskärmar*/
@@ -959,7 +919,7 @@ Responsiv design
 
 
     /*OM OSS*/
-    .staff-list {
+    .wp-block-columns.staff-list {
         grid-template-columns: 1fr;
     }
 

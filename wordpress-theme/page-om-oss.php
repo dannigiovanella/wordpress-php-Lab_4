@@ -1,7 +1,7 @@
 <!--OM OSS-SIDA-->
 
 <?php
-//Hämtar webbplatsens header från header.php
+// Hämtar webbplatsens header från header.php
 get_header();
 ?>
 
@@ -15,12 +15,12 @@ get_header();
         <div class="page-content">
 
             <?php
-            //Kontrollerar om WordPress har hittat en sida att visa (have posts)
-            //the_post() hämtar nästa sida och gör dess innehåll tillgängligt
-            if (have_posts()):
+            // Kontrollerar om WordPress har hittat en sida att visa (have posts)
+            // the_post() hämtar nästa sida och gör dess innehåll tillgängligt
+            if ( have_posts() ) :
 
-                //Hämtar den aktuella sidan
-                while (have_posts()):
+                // Hämtar den aktuella sidan
+                while ( have_posts() ) :
                     the_post();
                     ?>
 

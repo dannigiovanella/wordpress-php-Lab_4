@@ -1,7 +1,7 @@
 <!--NYHETSSIDA-->
 
 <?php
-//Hämtar webbplatsens header från header.php
+// Hämtar webbplatsens header från header.php
 get_header();
 ?>
 
@@ -12,34 +12,33 @@ get_header();
     <section class="page-intro">
         <h1>Nyheter</h1>
         <p>Nyheter om retrospel och klassisk spelkultur hittar du hos Retroverse. Här håller du dig uppdaterad om
-            kommande evenemang, uppdateringar från butiken och annat som händer i vår spelvärld. Här hittar du kommande
-            evenemang, uppdateringar från butiken och annat som händer i vår spelvärld.</p>
+            kommande evenemang, uppdateringar från butiken och annat som händer i vår spelvärld.</p>
     </section>
 
     <!--Lista med publicerade nyhetsinlägg-->
     <section class="news-overview">
 
         <?php
-        //Skapar en ny fråga till WordPress
-        //WP_Query används som fråga för att hämta inlägg
-        //Hämtar alla publicerade inlägg av typen post
-        //post per page visar att alla matchande inlägg ska hämtas
-        $news_query = new WP_Query(array(
+        // Skapar en ny fråga till WordPress
+        // WP_Query används som fråga för att hämta inlägg
+        // Hämtar alla publicerade inlägg av typen post
+        // post per page visar att alla matchande inlägg ska hämtas
+        $news_query = new WP_Query( array(
             'post_type' => 'post',
             'category_name' => 'nyheter',
-            'posts_per_page' => -1
-        ));
+            'posts_per_page' => -1,
+        ) );
         ?>
 
         <!--Container för nyhetskorten -->
         <div class="news-list">
 
             <?php
-            //Kontrollerar om det finns några nyhetsinlägg att visa
-            if ($news_query->have_posts()):
+            // Kontrollerar om det finns några nyhetsinlägg att visa
+            if ( $news_query->have_posts() ) :
 
-                //Loopar igenom alla inlägg som hämtats
-                while ($news_query->have_posts()):
+                // Loopar igenom alla inlägg som hämtats
+                while ( $news_query->have_posts() ) :
                     $news_query->the_post();
                     ?>
 
@@ -48,12 +47,12 @@ get_header();
 
                         <!--Publiceringsdatum-->
                         <p class="news-date">
-                            <?php echo get_the_date('Y-m-d'); ?>
+                            <?php echo esc_html( get_the_date( 'Y-m-d' ) ); ?>
                         </p>
 
                         <!--Visar Featured bild om inlägget har en-->
-                        <?php if (has_post_thumbnail()): ?>
-                            <?php the_post_thumbnail('medium'); ?>
+                        <?php if ( has_post_thumbnail() ) : ?>
+                            <?php the_post_thumbnail( 'medium' ); ?>
                         <?php endif; ?>
 
                         <!--Rubrik -->
@@ -73,11 +72,11 @@ get_header();
                 endwhile;
 
             else:
-                //Meddelande som visas om det inte finns några nyheter
+                // Meddelande som visas om det inte finns några nyheter
                 echo '<p>Det finns inga nyheter att visa just nu.</p>';
             endif;
 
-            //ÅTERSTÄLL WORDPRESS INLÄGGSINFORMATION
+            // ÅTERSTÄLL WORDPRESS INLÄGGSINFORMATION
             
             // Eftersom separat fråga använts  återställs informationen om inlägget efter loop
             wp_reset_postdata();

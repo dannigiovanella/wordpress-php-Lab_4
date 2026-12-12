@@ -8,13 +8,13 @@
 
         <!--hämtar webbplatsens namn från Wordpress-->
         <h3>
-            <?php bloginfo('name'); ?>
+            <?php echo esc_html( get_bloginfo( 'name' ) ); ?>
         </h3>
 
         <!--Visar copyright och hämtar automatiskt år-->
         <p>&copy;
-            <?php echo date('Y'); ?>
-            <?php bloginfo('name'); ?>
+            <?php echo date( 'Y' ); ?>
+            <?php echo esc_html( get_bloginfo( 'name' ) ); ?>
         </p>
 
     </div>
@@ -33,19 +33,19 @@
         <h3>Övrigt</h3>
 
         <?php
-        //Visar menyn som har menyplatsen footer-menu
-        wp_nav_menu(array(
+        // Visar menyn som har menyplatsen footer-menu
+        wp_nav_menu( array(
 
-            //Anger vilken registrerad menyplats som ska visas
+            // Anger vilken registrerad menyplats som ska visas
             'theme_location' => 'footer-menu',
 
-            //Tar bort WordPress standardbehållare runt menyn
+            // Tar bort WordPress standardbehållare runt menyn
             'container' => false,
 
-            //Visar inget meddelande om meny har tilldelats platsen
-            'fallback_cb' => false
+            // Visar inget meddelande om meny har tilldelats platsen
+            'fallback_cb' => false,
 
-        ));
+        ) );
         ?>
 
     </div>

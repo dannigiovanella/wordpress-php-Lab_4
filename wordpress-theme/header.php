@@ -26,38 +26,31 @@
     wp_body_open();
     ?>
 
-
     <!--Header med logo och navigatonsmeny-->
     <header class="site-header">
 
         <!--Logo med länk till startsida-->
-        <a href="<?php echo home_url('/'); ?>" class="site-logo">
+        <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="site-logo">
 
             <!--Hämtar webbplatsens namn från Wordpress-inställningarna-->
-            <span><?php bloginfo('name'); ?></span>
+            <span><?php echo esc_html( get_bloginfo( 'name' ) ); ?></span>
 
         </a>
 
-
-
         <!--Navigeringsmeny-->
-
-        <!--JUSTERA ACTIVE-CLASS FÖR AKTIVA LÄNKAR SEN!!-->
-
         <nav class="site-nav">
 
             <?php
-            //Visar menyn som har menyplatsen main-menu
-            //Menyn skapas och hanteras med WordPress adminpanel
-            wp_nav_menu(array(
+            // Visar menyn som har menyplatsen main-menu
+            // Menyn skapas och hanteras med WordPress adminpanel
+            wp_nav_menu( array(
 
                 //Anger vilken  menyplats som ska visas
                 'theme_location' => 'main-menu',
 
                 //Tar bort WordPress standardbehållare runt menyn
-                'container' => false
-
-            ));
+                'container' => false,
+            ) );
             ?>
 
         </nav>

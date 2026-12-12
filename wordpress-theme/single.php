@@ -12,16 +12,15 @@ get_header();
 
 
     <?php
-    //Kontrollerar om wordpress hittat ett inlägg som går att visa
+    // Kontrollerar om wordpress hittat ett inlägg som går att visa
     if (have_posts()):
 
-        //Hämtar inlägget
-        //while körs så länge det finns fler inlägg att hämta
-        //the_post() hämtar nästa inlägg
-        while (have_posts()):
+        // Hämtar inlägget
+        // while körs så länge det finns fler inlägg att hämta
+        // the_post() hämtar nästa inlägg
+        while (have_posts()) :
             the_post();
             ?>
-
 
             <!--Visar det aktuella nyhetsinlägget-->
             <article class="single-news">
@@ -34,27 +33,24 @@ get_header();
                 <!--publiceringsdatum-->
                 <!--Skriver ut och hämtar datum med get the date med format år, månad, dag-->
                 <p class="news-date">
-                    <?php echo get_the_date('Y-m-d'); ?>
+                    <?php echo esc_html( get_the_date( 'Y-m-d' ) ); ?>
                 </p>
 
-
-
                 <!--Kontrollerar om nyhetsinlägget har en featured bild-->
-                <?php if (has_post_thumbnail()): ?>
+                <?php if (has_post_thumbnail()) : ?>
 
                     <!--Visar bilden i större format-->
                     <?php the_post_thumbnail('large'); ?>
+
+                     <?php endif; ?>
 
                     <!--Visar hela innehållet (content) i nyhetsinlägget-->
                     <div class="single-news-content">
                         <?php the_content(); ?>
                     </div>
 
-                <?php endif; ?>
-
-
                 <!--Länk tillbaka till sidan för alla nyheter. Hämtar adress och sida från wordpress-->
-                <a href="<?php echo esc_url(home_url('/nyheter/')); ?>" class="text-link">
+                <a href="<?php echo esc_url( home_url( '/nyheter/' ) ); ?>" class="text-link">
                     Tillbaka till alla nyheter
                 </a>
 
@@ -67,11 +63,9 @@ get_header();
     endif;
     ?>
 
-
-
 </main>
 
 <?php
-//Hämtar webbplatsens footer från footer.php
+// Hämtar webbplatsens footer från footer.php
 get_footer();
 ?>

@@ -1,8 +1,7 @@
-
 <!--RESERVMALL - Används av wordpress om inget anant kan visas-->
 
 <?php
-//Hämtar webbplatsens header från header.php
+// Hämtar webbplatsens header från header.php
 get_header();
 ?>
 
@@ -10,13 +9,13 @@ get_header();
 <main class="site-main">
 
     <?php
-    //Kontrollerar om WordPress har något innehåll att visa
-    if (have_posts()):
+    // Kontrollerar om WordPress har något innehåll att visa
+    if ( have_posts() ) :
 
-        //Loopar igenom de inlägg eller sidor som wordpress har hämtat
-        while (have_posts()):
+        // Loopar igenom de inlägg eller sidor som wordpress har hämtat
+        while ( have_posts() ) :
             the_post();
-    ?>
+            ?>
 
             <!--Visar innehållet för det aktuella inlägget eller sidan-->
             <article class="page-content">
@@ -29,7 +28,7 @@ get_header();
 
             </article>
 
-    <?php
+            <?php
         endwhile;
     endif;
     ?>
@@ -37,6 +36,6 @@ get_header();
 </main>
 
 <?php
-//Hämtar webbplatsens footer från footer.php
+// Hämtar webbplatsens footer från footer.php
 get_footer();
 ?>

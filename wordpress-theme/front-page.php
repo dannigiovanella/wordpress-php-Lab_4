@@ -1,7 +1,8 @@
-<!--TESTKOD-->
+
+<!-- STARTSIDA -->
 
 <?php
-//Hämtar webbplatsens header från header.php
+// Hämtar webbplatsens header från header.php
 get_header();
 ?>
 
@@ -52,8 +53,8 @@ get_header();
             <!--Container för produkter/spel-->
             <!--Länk till produkter. Hämtar adress och sida från wordpress-->
             <!--Hämtar bild via bildens sökväg och adress till temat.-->
-            <a href="<?php echo esc_url(home_url('/sortiment/')); ?>" class="product-card">
-                <img src="<?php echo esc_url(get_template_directory_uri() . '/images/products/kategori1.jpg'); ?>"
+            <a href="<?php echo esc_url(home_url( '/sortiment/' )); ?>" class="product-card">
+                <img src="<?php echo esc_url( get_template_directory_uri() . '/images/products/kategori1.jpg' ); ?>"
                     alt="Samling av klassiska retrospel i hylla">
                 <h3>Klassiska spel</h3>
                 <p>
@@ -65,8 +66,8 @@ get_header();
             <!--Container för produkter/konsoler-->
             <!--Länk till produkter. Hämtar adress och sida från wordpress-->
             <!--Hämtar bild via bildens sökväg och adress till temat.-->
-            <a href="<?php echo esc_url(home_url('/sortiment/')); ?>" class="product-card">
-                <img src="<?php echo esc_url(get_template_directory_uri() . '/images/products/kategori2.jpg'); ?>"
+            <a href="<?php echo esc_url( home_url( '/sortiment/' ) ); ?>" class="product-card">
+                <img src="<?php echo esc_url( get_template_directory_uri() . '/images/products/kategori2.jpg' ); ?>"
                     alt="Äldre spelkonsol">
                 <h3>Retro­konsoler</h3>
                 <p>
@@ -84,48 +85,49 @@ get_header();
         <h2>Senaste nytt från Retroverse</h2>
 
         <?php
-        //Hämtar de två senaste nyhetsinläggen
-        //WP_Query används som fråga för att hämta inlägg
-        //Sparar resultatet i variabeln $news_query
-        $news_query = new WP_Query(array(
+        // Hämtar de två senaste nyhetsinläggen
+        // WP_Query används som fråga för att hämta inlägg
+        // Sparar resultatet i variabeln $news_query
+        $news_query = new WP_Query( array(
 
             // Anger vilken typ av innehåll vi vill hämta. post betyder vanliga WordPress-inlägg.
             'post_type' => 'post',
             // Anger hur många inlägg som ska hämtas
-            'posts_per_page' => 2
-        ));
+            'posts_per_page' => 2,
+            // Hämtar specifikt från nyheter
+            'category_name' => 'nyheter',
+        ) );
         ?>
-
 
         <div class="news-list">
             <?php
 
-            //KONTROLLERAR OM DET FINNS NÅGRA NYHETSINLÄGG
+            // KONTROLLERAR OM DET FINNS NÅGRA NYHETSINLÄGG
             
-            //have_posts() kontrollerar om frågan innehåller några inlägg
-            //Om det finns inlägg loopas dessa igenom
-            if ($news_query->have_posts()):
+            // have_posts() kontrollerar om frågan innehåller några inlägg
+            // Om det finns inlägg loopas dessa igenom
+            if ( $news_query->have_posts() ):
 
 
-                //while körs så länge det finns fler inlägg att hämta
-                //the_post() hämtar nästa inlägg
-                while ($news_query->have_posts()):
+                // while körs så länge det finns fler inlägg att hämta
+                // the_post() hämtar nästa inlägg
+                while ( $news_query->have_posts() ) :
                     $news_query->the_post();
 
-                    //Skapar ett card för nyhetsinlägget
+                    // Skapar ett card för nyhetsinlägget
                     ?>
                     <article class="news-card">
 
                         <!--Skriver ut publiceringsdatum för nyhetsinlägget-->
                         <p class="news-date">
-                            <?php echo get_the_date('Y-m-d'); ?>
+                            <?php echo esc_html( get_the_date( 'Y-m-d' ) ); ?>
                         </p>
 
                         <!--Kontrollerar om nyhetsinlägget har en featured bild-->
-                        <?php if (has_post_thumbnail()): ?>
+                        <?php if ( has_post_thumbnail() ) : ?>
 
                             <!--Visar den bilden för det aktuella inlägget. Medium för bildstorlek-->
-                            <?php the_post_thumbnail('medium'); ?>
+                            <?php the_post_thumbnail( 'medium' ); ?>
 
                         <?php endif; ?>
 
@@ -136,7 +138,7 @@ get_header();
                         <?php the_excerpt(); ?>
 
                         <!--Länk till den full nyhet -->
-                        <a href="<?php the_permalink(); ?>" class="text-link">
+                        <a href="<?php echo esc_url( get_permalink() ); ?>" class="text-link">
                             Läs mer
                         </a>
 
@@ -147,12 +149,12 @@ get_header();
 
             else:
 
-                //Visas om det inte finns nyhetsinlägg 
+                // Visas om det inte finns nyhetsinlägg 
                 echo '<p>Det finns inga nyheter att visa just nu.</p>';
 
             endif;
 
-            //ÅTERSTÄLL WORDPRESS INLÄGGSINFORMATION
+            // ÅTERSTÄLL WORDPRESS INLÄGGSINFORMATION
             
             // Eftersom separat fråga använts  återställs informationen om inlägget efter loop
             wp_reset_postdata();
@@ -169,6 +171,6 @@ get_header();
 </main>
 
 <?php
-//Hämtar webbplatsens footer från footer.php
+// Hämtar webbplatsens footer från footer.php
 get_footer();
 ?>

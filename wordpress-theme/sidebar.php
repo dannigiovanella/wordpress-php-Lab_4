@@ -1,23 +1,21 @@
-
 <!--SIDOPANEL-->
 
 <?php
-//Kontrollerar om widgetområdet Sidopanel har några aktiva widgets
-if (is_active_sidebar('sidebar-1')):
-?>
+// Kontrollerar om widgetområdet Sidopanel har några aktiva widgets
+if ( is_active_sidebar('sidebar-1') ) :
+    ?>
 
     <!--Container för sidopanel-->
     <aside class="site-sidebar">
 
         <?php
-        //Visar innehållet från widgetområdet som registrerades i functions.php
-        //dynamic_sidebar hämtar och skriver automatiskt widgets som användare har lagts till via adminpanel
-        // -1 = alla matchande inlägg hämtas
-        dynamic_sidebar('sidebar-1');
+        // Visar innehållet från widgetområdet som registrerades i functions.php
+        // dynamic_sidebar hämtar och skriver automatiskt widgets som användare har lagts till via adminpanel
+        dynamic_sidebar( 'sidebar-1' );
         ?>
 
     </aside>
 
-<?php
+    <?php
 endif;
 ?>
