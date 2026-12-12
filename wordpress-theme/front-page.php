@@ -27,58 +27,15 @@ get_header();
         </div>
     </section>
 
-    <!--Presentation av butiken-->
-    <section class="intro-section">
-        <h2>Mer än bara en spelbutik</h2>
-        <p>
-            Retroverse är en mötesplats för alla som älskar
-            retrospel och spelkultur. Vi samlar klassiska spel,
-            konsoler och arkadprodukter under ett och samma tak.
-            Oavsett om du vill återuppleva gamla favoriter eller
-            upptäcka spelhistorien för första gången finns det
-            något för dig hos oss.
-        </p>
-        <!--Länk till om oss-sidan. Hämtar adress och sida från wordpress-->
-        <a href="<?php echo esc_url(home_url('/om-oss/')); ?>" class="text-link">Läs mer om oss</a>
-    </section>
-
-    <!--Utvalda produkter-->
-    <section class="featured-products">
-        <h2>Upptäck vårt sortiment</h2>
-
-
-        <!--Container för produktlista-->
-        <div class="product-list">
-
-            <!--Container för produkter/spel-->
-            <!--Länk till produkter. Hämtar adress och sida från wordpress-->
-            <!--Hämtar bild via bildens sökväg och adress till temat.-->
-            <a href="<?php echo esc_url(home_url( '/sortiment/' )); ?>" class="product-card">
-                <img src="<?php echo esc_url( get_template_directory_uri() . '/images/products/kategori1.jpg' ); ?>"
-                    alt="Samling av klassiska retrospel i hylla">
-                <h3>Klassiska spel</h3>
-                <p>
-                    Återupptäck gamla favoriter och hitta nya
-                    klassiker till din samling.
-                </p>
-            </a>
-
-            <!--Container för produkter/konsoler-->
-            <!--Länk till produkter. Hämtar adress och sida från wordpress-->
-            <!--Hämtar bild via bildens sökväg och adress till temat.-->
-            <a href="<?php echo esc_url( home_url( '/sortiment/' ) ); ?>" class="product-card">
-                <img src="<?php echo esc_url( get_template_directory_uri() . '/images/products/kategori2.jpg' ); ?>"
-                    alt="Äldre spelkonsol">
-                <h3>Retro­konsoler</h3>
-                <p>
-                    Spela på klassiska konsoler från flera
-                    generationer av spelhistoria.
-                </p>
-            </a>
-
-        </div>
-
-    </section>
+   <?php
+// Hämtar och visar det redigerbara innehållet från startsidan i Wordpress
+if ( have_posts() ) :
+    while ( have_posts() ) :
+        the_post();
+        the_content();
+    endwhile;
+endif;
+?>
 
     <!--Sektion för nyheter-->
     <section class="latest-news">
@@ -106,7 +63,7 @@ get_header();
             
             // have_posts() kontrollerar om frågan innehåller några inlägg
             // Om det finns inlägg loopas dessa igenom
-            if ( $news_query->have_posts() ):
+            if ( $news_query->have_posts() ) :
 
 
                 // while körs så länge det finns fler inlägg att hämta

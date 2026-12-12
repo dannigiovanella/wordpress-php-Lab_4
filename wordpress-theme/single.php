@@ -13,12 +13,12 @@ get_header();
 
     <?php
     // Kontrollerar om wordpress hittat ett inlägg som går att visa
-    if (have_posts()):
+    if ( have_posts() ) :
 
         // Hämtar inlägget
         // while körs så länge det finns fler inlägg att hämta
         // the_post() hämtar nästa inlägg
-        while (have_posts()) :
+        while ( have_posts() ) :
             the_post();
             ?>
 
@@ -37,12 +37,12 @@ get_header();
                 </p>
 
                 <!--Kontrollerar om nyhetsinlägget har en featured bild-->
-                <?php if (has_post_thumbnail()) : ?>
+                <?php if ( has_post_thumbnail() ) : ?>
 
                     <!--Visar bilden i större format-->
-                    <?php the_post_thumbnail('large'); ?>
+                    <?php the_post_thumbnail( 'large' ); ?>
 
-                     <?php endif; ?>
+                <?php endif; ?>
 
                     <!--Visar hela innehållet (content) i nyhetsinlägget-->
                     <div class="single-news-content">

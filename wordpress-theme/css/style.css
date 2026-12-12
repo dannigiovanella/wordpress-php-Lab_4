@@ -268,6 +268,24 @@ Startsida
     margin: 0 auto 2rem;
 }
 
+/*Knappen i hero sektionen*/
+.hero .wp-block-button__link {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    background-color: var(--color-purple);
+    color: var(--color-text);
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+/*Hovereffekt på knappen*/
+.hero .wp-block-button__link:hover {
+    background-color: var(--color-pink);
+    color: var(--color-text);
+}
+
 
 /*Introduktionssektion på startsidan*/
 .intro-section {
@@ -280,11 +298,35 @@ Startsida
 .intro-section h2 {
     color: var(--color-purple);
     margin-bottom: 1rem;
+    text-align: center;
 }
 
 /*Texten i introduktionssektionen*/
 .intro-section p {
     margin-bottom: 1.5rem;
+}
+
+/*Knapp i intro*/
+/*Centrerar knappen i introduktionssektionen*/
+.intro-section .wp-block-buttons {
+    justify-content: center;
+}
+
+/*Knapp i introduktionssektionen*/
+.intro-section .wp-block-button__link {
+    display: inline-block;
+    background-color: var(--color-purple);
+    color: var(--color-text);
+    padding: 0.8rem 1.5rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+/*Hover-effekt för knappen*/
+.intro-section .wp-block-button__link:hover {
+    background-color: var(--color-pink);
+    color: var(--color-text);
 }
 
 
@@ -309,11 +351,15 @@ Produktkort
 }
 
 /*Layout för produktkorten*/
-.product-list {
+.product-list>.wp-block-group__inner-container {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 2rem;
     margin-bottom: 2rem;
+}
+
+.product-list>.wp-block-group {
+    min-width: 0;
 }
 
 /*Utseende för varje produktkort*/
@@ -322,6 +368,7 @@ Produktkort
     border: 1px solid #49345F;
     border-radius: 10px;
     padding: 1.5rem;
+    min-width: 0;
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
@@ -329,6 +376,11 @@ Produktkort
 .product-card:hover {
     transform: translateY(-5px);
     border-color: var(--color-pink);
+}
+
+/*Tar bort extra marginaler på produktkortens i wordpress*/
+.product-card>* {
+    margin-top: 0;
 }
 
 /*Bilder i produktkorten*/
@@ -344,6 +396,24 @@ Produktkort
 .product-card h3 {
     color: var(--color-text);
     margin-bottom: 0.5rem;
+}
+
+/*Knappar i produktkorten*/
+.product-card .wp-block-button__link {
+    display: inline-block;
+    padding: 0.7rem 1.2rem;
+    background-color: var(--color-purple);
+    color: var(--color-text);
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+/*Hovereffekt på knapparna*/
+.product-card .wp-block-button__link:hover {
+    background-color: var(--color-pink);
+    color: var(--color-text);
 }
 
 
@@ -913,7 +983,7 @@ Responsiv design
     }
 
     /*PRODUKTKORT*/
-    .product-list {
+    .product-list>.wp-block-group__inner-container {
         grid-template-columns: 1fr;
     }
 
