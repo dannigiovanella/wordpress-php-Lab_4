@@ -339,6 +339,13 @@ Produktkort
     margin-bottom: 4rem;
 }
 
+/*Grid för produkterna på sortimentssidan*/
+.featured-products .product-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
 /*Rubriker i produktsektionen*/
 .featured-products h2,
 .product-category h2 {
@@ -932,9 +939,16 @@ Responsiv design
     }
 
     /*PRODUKTKORT*/
+    /*Produkter på strtsidan*/
     .product-list {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    /*Grid för produkter på sortimentsidan*/
+    .featured-products .product-list {
+        grid-template-columns: 1fr;
+    }
+
 
     /*NYHETER*/
     .news-list {
@@ -983,7 +997,13 @@ Responsiv design
     }
 
     /*PRODUKTKORT*/
+    /*Produkter på startsidan*/
     .product-list>.wp-block-group__inner-container {
+        grid-template-columns: 1fr;
+    }
+
+    /*Grid för produkter på sortimentsidan*/
+    .featured-products .product-list {
         grid-template-columns: 1fr;
     }
 
